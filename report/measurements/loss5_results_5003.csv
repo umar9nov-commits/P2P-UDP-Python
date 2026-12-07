@@ -1,0 +1,2 @@
+time,file,size_bytes,seconds,mbit_per_s,sources,switches,loss
+13:45:50,f10.bin,10485760,21.34,3.93,3,0,0.05

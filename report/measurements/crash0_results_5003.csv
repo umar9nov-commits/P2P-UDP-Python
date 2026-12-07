@@ -1,0 +1,2 @@
+time,file,size_bytes,seconds,mbit_per_s,sources,switches,loss
+13:50:38,big.bin,20971520,8.33,20.13,3,27,0.0
