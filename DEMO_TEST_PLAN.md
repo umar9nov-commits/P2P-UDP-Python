@@ -200,6 +200,27 @@ Reference numbers measured with 4 peers on one computer:
 | 2.1 MB share / download, 20% loss on every peer | 83 s / 14 s, file identical |
 | 30 chat messages, 20% loss on every peer | all delivered in order, 89 retransmissions, 0 failures |
 
+## 12. Results of the 4-PC run
+
+Laptops: A = 192.168.18.146 (Umar Yasir), B = 192.168.18.61 (Hammad Siddiqui),
+C = 192.168.18.137 (Uzzaim Taufique), D = 192.168.18.152 (M Abdullah), all on port 5001.
+Every test passed. The screenshots of each test are listed in
+[report/README.md](report/README.md); the details are in Section 9 of
+[the project report](report/P2P-UDP_Project_Report.pdf).
+
+| # | Test | Result | Measured |
+|---|---|---|---|
+| 1 | Peer discovery and membership | Passed | A, B, C found each other through broadcast; no address typed |
+| 2 | Detecting a peer joining | Passed | D found A, B, C; all 4 PCs list 3 active peers |
+| 3 | Group chat | Passed | messages from all 4 PCs in order, no duplicates, ACK from every peer |
+| 4 | Reliability with packet loss | Passed | 10 messages to 3 peers at 20 % loss: 17 retransmissions, 30/30 delivered in order |
+| 5 | Distributed file storage | Passed | `fileA.bin` and `fileB.bin`: 48 chunks each, 24 stored on every PC |
+| 6 | Multi-source download | Passed | `fileA.bin` (3 MB) on C in 1.5 s from 3 peers, hashes equal |
+| 7 | Detecting a peer leaving and crashing | Passed | `/quit` seen at once; closed window seen after 5.5-5.9 s |
+| 8 | Fault tolerance (main demo) | Passed | `big.bin` (20 MB) on C in 7.0 s while B was closed, 33 holder switches, hashes equal |
+| 9 | Bootstrap peer not needed | Passed | B, C, D joined through A with `--no-broadcast` and kept chatting after A left |
+| 10 | File availability at joining | Passed | D took its share of both files; `fileB.bin` on D in 0.9 s, hash equal to B |
+
 ## Troubleshooting
 
 | Problem | Fix |
