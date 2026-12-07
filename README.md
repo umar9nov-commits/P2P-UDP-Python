@@ -75,6 +75,41 @@ Get-FileHash downloads_5001\fileA.bin                 (PowerShell)
 certutil -hashfile downloads_5001\fileA.bin SHA256    (Command Prompt)
 ```
 
+## Project report and test results
+
+The full project report is [report/P2P-UDP_Project_Report.pdf](report/P2P-UDP_Project_Report.pdf).
+The application was tested on **4 laptops** on the same Wi-Fi, one peer per laptop:
+
+| PC | Member | Peer address |
+|---|---|---|
+| A | NS Umar Yasir | 192.168.18.146:5001 |
+| B | GC Hammad Siddiqui | 192.168.18.61:5001 |
+| C | ASC Uzzaim Taufique | 192.168.18.137:5001 |
+| D | GC M Abdullah | 192.168.18.152:5001 |
+
+All 10 tests of [DEMO_TEST_PLAN.md](DEMO_TEST_PLAN.md) passed:
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Peer discovery without a server | Passed |
+| 2 | Detecting a peer joining | Passed |
+| 3 | Group chat: in order, no duplicates | Passed |
+| 4 | Reliability with packet loss | Passed |
+| 5 | Distributed file storage | Passed |
+| 6 | Multi-source download with integrity check | Passed |
+| 7 | Detecting a peer leaving and crashing | Passed |
+| 8 | Fault tolerance: peer terminated during a download | Passed |
+| 9 | Bootstrap peer not needed after joining | Passed |
+| 10 | File availability at joining | Passed |
+
+In the main demo (test 8) PC C downloaded the 20 MB `big.bin` in 7.0 s while PC B was
+terminated: 33 chunks were switched to the other holder and the file was identical (SHA-256 OK).
+A crashed peer was detected after 5.5-5.9 s, a peer leaving with `/quit` at once.
+
+The terminal screenshots of every test on each PC are in [report/screenshots](report/screenshots)
+(listed per test in [report/README.md](report/README.md)), and the measurement data of the report
+in [report/measurements](report/measurements).
+
 ## Files
 
 | File | Content |
@@ -84,5 +119,6 @@ certutil -hashfile downloads_5001\fileA.bin SHA256    (Command Prompt)
 | `protocol.py` | 14-byte header, packing and checking packets |
 | `PROTOCOL.md` | Protocol specification |
 | `DEMO_TEST_PLAN.md` | Step-by-step test on 4 laptops, one test per requirement |
+| `report/` | Project report (PDF), screenshots of the 4-PC tests, measurement script and results |
 | `tests/` | Early experiments with UDP reliability and ordering |
 | other `.py` files | Earlier single-step experiments (chunking, manifest, reassembly) |
