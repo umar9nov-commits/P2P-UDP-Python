@@ -22,17 +22,25 @@ top of it. The full message format is in [PROTOCOL.md](PROTOCOL.md).
 
 - Python 3.8 or newer. No extra packages.
 - All laptops on the **same network** (same Wi-Fi, router or phone hotspot).
-- UDP ports **5001-5010** allowed through the firewall.
+- UDP ports **5001-5010** allowed through the firewall. On Windows, run once in an
+  Administrator PowerShell and set the Wi-Fi network profile to **Private**:
+
+  ```
+  New-NetFirewallRule -DisplayName "P2P-UDP" -Direction Inbound -Protocol UDP -LocalPort 5001-5010 -Action Allow
+  ```
 
 ## Run
 
 On each laptop (one peer per laptop):
 
 ```
+git clone https://github.com/umar9nov-commits/P2P-UDP-Python.git
+cd P2P-UDP-Python
 python peer.py 5001
 ```
 
-The first line shows the peer id, e.g. `Reliable UDP Peer started: 192.168.1.5:5001`.
+On Windows `py peer.py 5001` works as well. The first line shows the peer id,
+e.g. `Reliable UDP Peer started: 192.168.18.146:5001`.
 
 Options:
 
@@ -58,6 +66,14 @@ Commands inside the program:
 Each peer keeps its chunks in `storage_<port>/` and writes one line per
 finished download to `results_<port>.csv` (time, size, seconds, Mbit/s,
 sources, holder switches, loss) for the measurements.
+
+To check that a downloaded file is identical to the original, compare the
+SHA-256 hashes on both laptops:
+
+```
+Get-FileHash downloads_5001\fileA.bin                 (PowerShell)
+certutil -hashfile downloads_5001\fileA.bin SHA256    (Command Prompt)
+```
 
 ## Files
 
